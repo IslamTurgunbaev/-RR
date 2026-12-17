@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НЦИС-КВЭ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark login-mark">КВ</div>
+      <p class="eyebrow">НЦИС-КВЭ</p>
+      <h2>Вход в информационную систему</h2>
+      <form id="loginForm">
+        <label>Логин<input name="login" value="admin" required autocomplete="username"></label>
+        <label>Пароль<input name="password" type="password" value="admin123" required autocomplete="current-password"></label>
+        <label>Код МФА, если включена<input name="mfa_code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></label>
+        <p id="loginError" class="login-error"></p>
+        <button class="primary" type="submit">Войти</button>
+      </form>
+      <small>Локальный демонстрационный вход: admin / admin123</small>
+    </div>
+  </div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">КВ</div>
+      <div><strong>НЦИС-КВЭ</strong><span>Экспертная организация</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Главная</button>
+      <button class="nav-item" data-view="projects"><span>▤</span> Проекты <b id="projectCountBadge">0</b></button>
+      <button class="nav-item" data-view="groups"><span>◎</span> Экспертные группы</button>
+      <button class="nav-item" data-view="documents"><span>◇</span> Документы</button>
+      <button class="nav-item" data-view="journals"><span>▥</span> Журналы</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Система доступна
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">ПАЛАТА ЭКСПЕРТНЫХ ОРГАНИЗАЦИЙ</p>
+        <h1 id="pageTitle">Главная</h1>
+      </div>
+      <div class="header-actions">
+        <select id="languageSelect" class="language-select" aria-label="Язык">
+          <option value="ru">RU</option>
+          <option value="kk">KZ</option>
+        </select>
+        <button class="icon-button" title="Уведомления">◷<span class="notification-dot"></span></button>
+        <div class="profile">
+          <div class="avatar">АК</div>
+          <div><strong>Адиль Касенов</strong><span>Руководитель группы</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view active">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow light">РАБОЧИЙ СТОЛ</p>
+          <h2>Добро пожаловать в НЦИС-КВЭ</h2>
+          <p>Управление проектами и экспертными делами в единой информационной системе.</p>
+        </div>
+        <button class="primary" id="createProjectBtn">＋ Новый проект</button>
+      </div>
+
+      <div class="stats">
+        <article><span class="stat-icon blue">▤</span><div><p>Всего проектов</p><strong id="statTotal">0</strong></div></article>
+        <article><span class="stat-icon orange">◷</span><div><p>На рассмотрении</p><strong id="statReview">0</strong></div></article>
+        <article><span class="stat-icon green">✓</span><div><p>Заключения выданы</p><strong id="statDone">0</strong></div></article>
+        <article><span class="stat-icon red">!</span><div><p>Требуют ответа</p><strong id="statComments">0</strong></div></article>
+      </div>
+
+      <div class="grid-two">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">ЭКСПЕРТНОЕ ДЕЛО</p><h3>Последние проекты</h3></div><button class="text-button" data-go="projects">Все проекты →</button></div>
+          <div id="recentProjects" class="project-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">КОНТРОЛЬ СРОКОВ</p><h3>Срочные замечания</h3></div></div>
+          <div id="urgentComments"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-projects" class="view">
+      <div class="toolbar">
+        <input id="projectSearch" type="search" placeholder="Поиск по номеру или объекту">
+        <select id="statusFilter">
+          <option value="">Все статусы</option>
+          <option>На регистрации</option>
+          <option>На рассмотрении</option>
+          <option>На доработке</option>
+          <option>Заключение готово</option>
+        </select>
+        <button class="primary" id="createProjectBtn2">＋ Новый проект</button>
+      </div>
+      <div class="panel table-panel">
+        <table>
+          <thead><tr><th>Проект</th><th>Объект</th><th>Организация</th><th>Статус</th><th>Обновлён</th><th></th></tr></thead>
+          <tbody id="projectsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-groups" class="view">
+      <div class="panel">
+        <div class="panel-head"><div><p class="eyebrow">КАДРОВОЕ УПРАВЛЕНИЕ</p><h3>Экспертные группы</h3></div></div>
+        <div id="groupsList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="view-documents" class="view">
+      <div class="panel">
+        <div class="panel-head"><div><p class="eyebrow">ХРАНИЛИЩЕ</p><h3>Документы проектов</h3></div></div>
+        <div id="documentsList" class="document-list"></div>
+      </div>
+    </section>
+
+    <section id="view-journals" class="view">
+      <div class="toolbar">
+        <select id="journalType"><option value="">Все события</option><option>Создание проекта</option><option>Изменение статуса</option><option>Загрузка документа</option><option>Подписание заключения</option></select>
+        <button class="primary" id="backupButton">Создать резервную копию</button>
+      </div>
+      <div class="panel"><div id="journalList" class="journal-list"></div></div>
+    </section>
+
+    <section id="view-projectDetail" class="view">
+      <div id="projectDetail" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">ЭКСПЕРТНОЕ ДЕЛО</p><h3 id="detailName"></h3><span id="detailMeta" class="muted"></span></div>
+            <div class="detail-actions">
+              <label class="secondary upload-label">Загрузить файл<input id="uploadDocument" type="file" hidden></label>
+              <button class="primary" id="signConclusion">Подписать заключение</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-two detail-grid">
+          <article class="panel"><div class="panel-head"><h3>Документы и версии</h3></div><div id="detailDocuments"></div></article>
+          <article class="panel">
+            <div class="panel-head"><h3>Замечания</h3></div><div id="detailComments"></div>
+            <form id="commentForm" class="comment-form">
+              <input name="section_name" placeholder="Раздел">
+              <input name="normative_basis" placeholder="Нормативное основание">
+              <input name="category" placeholder="Категория">
+              <input name="due_date" type="date">
+              <textarea name="text" required placeholder="Содержание замечания"></textarea>
+              <button class="primary" type="submit">Добавить замечание</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modalTitle">Новый проект</h3><button class="icon-button" id="closeModal">×</button></div>
+      <form id="projectForm">
+        <div class="form-grid">
+          <label>Наименование проекта<input name="name" required placeholder="Например: ЖК «Алатау»"></label>
+          <label>Адрес объекта<input name="address" required placeholder="г. Алматы, ул. ..."></label>
+          <label>Заказчик<input name="customer" required placeholder="Наименование заказчика"></label>
+          <label>Проектировщик<input name="designer" required placeholder="Проектная организация"></label>
+          <label>Вид экспертизы<select name="type"><option>Комплексная вневедомственная</option><option>Архитектурная</option><option>Конструктивная</option></select></label>
+          <label>Стадия<select name="stage"><option>Проектная документация</option><option>Экспертиза рабочей документации</option><option>Строительные работы</option></select></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Отмена</button><button type="submit" class="primary">Зарегистрировать</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
