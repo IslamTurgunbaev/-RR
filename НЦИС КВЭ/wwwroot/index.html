@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НЦИС-КВЭ</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">КВ</div>
+      <p class="eyebrow">НЦИС-КВЭ</p>
+      <h1>Вход в систему</h1>
+      <label>Логин<input name="login" value="admin" required></label>
+      <label>Пароль<input name="password" type="password" value="admin123" required></label>
+      <p id="loginError" class="error"></p>
+      <button class="primary" type="submit">Войти</button>
+    </form>
+  </div>
+
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">КВ</div><div><strong>НЦИС-КВЭ</strong><span>Палата экспертных организаций</span></div></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">Главная</button>
+      <button class="nav-item" data-view="projects">Проекты</button>
+      <button class="nav-item" data-view="groups">Экспертные группы</button>
+      <button class="nav-item" data-view="documents">Документы</button>
+      <button class="nav-item" data-view="journals">Журналы</button>
+      <button class="nav-item" data-view="portal">Портал</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1 id="pageTitle">Главная</h1>
+      <div class="header-user">
+        <select id="languageSelect"><option value="ru">RU</option><option value="kk">KZ</option></select>
+        <span id="currentUser"></span>
+        <button id="logoutButton" class="secondary">Выйти</button>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view active">
+      <div class="welcome">
+        <div><p class="eyebrow light">РАБОЧИЙ СТОЛ</p><h2>Негосударственная цифровая информационная система проведения комплексной вневедомственной экспертизы</h2></div>
+        <button id="createProjectBtn" class="primary">Новый проект</button>
+      </div>
+      <div class="stats">
+        <article><span>Всего проектов</span><strong id="statTotal">0</strong></article>
+        <article><span>На рассмотрении</span><strong id="statReview">0</strong></article>
+        <article><span>Заключения готово</span><strong id="statDone">0</strong></article>
+      </div>
+      <div id="recentProjects" class="panel"></div>
+    </section>
+
+    <section id="view-projects" class="view">
+      <div class="toolbar">
+        <input id="projectSearch" type="search" placeholder="Поиск по номеру или объекту">
+        <select id="statusFilter">
+          <option value="">Все статусы</option>
+          <option>На регистрации</option>
+          <option>На рассмотрении</option>
+          <option>На доработке</option>
+          <option>Заключение готово</option>
+        </select>
+      </div>
+      <div class="panel table-panel">
+        <table>
+          <thead><tr><th>Проект</th><th>Объект</th><th>Организация</th><th>Статус</th><th>Обновлён</th><th></th></tr></thead>
+          <tbody id="projectsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-groups" class="view"><div class="panel"><h2>Экспертные группы</h2><div id="groupsList"></div></div></section>
+
+    <section id="view-documents" class="view"><div class="panel"><h2>Документы</h2><div id="documentsList"></div></div></section>
+
+    <section id="view-journals" class="view"><div class="panel"><h2>Журналы</h2><div id="journalList"></div></div></section>
+
+    <section id="view-portal" class="view">
+      <div class="panel">
+        <h2>Очередь обмена с Порталом</h2>
+        <form id="portalForm" class="comment-form">
+          <select id="portalProject" name="projectId" required></select>
+          <input name="operation" value="Передача заключения" required>
+          <textarea name="payload" required placeholder='JSON-сообщение для Портала'></textarea>
+          <button class="primary" type="submit">Поставить в очередь</button>
+        </form>
+        <div id="portalList"></div>
+      </div>
+    </section>
+
+    <section id="view-projectDetail" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <div><p class="eyebrow">ЭКСПЕРТНОЕ ДЕЛО</p><h2 id="detailName"></h2><span id="detailMeta"></span></div>
+          <div class="detail-actions">
+            <label class="secondary upload-label">Загрузить документ<input id="uploadDocument" type="file" hidden></label>
+            <button id="signConclusion" class="primary">Подписать заключение через NCALayer</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-two">
+        <article class="panel"><h3>Документы и версии</h3><div id="detailDocuments"></div></article>
+        <article class="panel">
+          <h3>Замечания</h3><div id="detailComments"></div>
+          <form id="commentForm" class="comment-form">
+            <input name="sectionName" placeholder="Раздел">
+            <input name="normativeBasis" placeholder="Нормативное основание">
+            <input name="category" placeholder="Категория">
+            <input name="dueDate" type="date">
+            <textarea name="text" required placeholder="Содержание замечания"></textarea>
+            <button class="primary" type="submit">Добавить замечание</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <form id="projectForm" class="modal-card">
+      <div class="modal-head"><h2>Новый проект</h2><button type="button" id="closeModal">×</button></div>
+      <div class="form-grid">
+        <label>Наименование<input name="name" required></label>
+        <label>Адрес объекта<input name="address" required></label>
+        <label>Заказчик<input name="customer" required></label>
+        <label>Проектировщик<input name="designer" required></label>
+        <label>Вид экспертизы<select name="type"><option>Комплексная вневедомственная</option><option>Архитектурная</option></select></label>
+        <label>Стадия<select name="stage"><option>Проектная документация</option><option>Рабочая документация</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" id="cancelModal" class="secondary">Отмена</button><button class="primary" type="submit">Зарегистрировать</button></div>
+    </form>
+  </div>
+
+  <script src="/ncalayer-client.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

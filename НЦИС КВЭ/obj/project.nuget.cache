@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "SHWwz4JvBYQ=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Пользователь\\Desktop\\Secret\\study\\НЦИС КВЭ\\NcisKve.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Пользователь\\.nuget\\packages\\npgsql\\10.0.1\\npgsql.10.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}
